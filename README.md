@@ -2,9 +2,21 @@
 
 Herramientas web de Light Image. Todo se procesa en el navegador: no se sube nada a ningún servidor.
 
+## Acceso
+
+La página principal (`/`) pide un código de 6 dígitos y, al acertarlo, abre la herramienta solicitada (por defecto Color Palette). El acceso dura hasta cerrar la pestaña y el botón de salir del menú lo cierra antes.
+
+Es una puerta, no una protección real: la web es estática y pública, y la comprobación ocurre en el navegador. Frena a quien llegue por casualidad, pero alguien con conocimientos técnicos puede saltársela.
+
+Para cambiar el código, sustituye `HASH` en `access.js` por el SHA-256 de `lightimage:` seguido del código nuevo:
+
+```bash
+printf 'lightimage:123456' | shasum -a 256
+```
+
 ## Herramientas
 
-- **Color Palette** (`/`): extrae paletas de color de tus imágenes y las exporta en un PDF A4 horizontal (4 imágenes por página).
+- **Color Palette** (`/color-palette/`): extrae paletas de color de tus imágenes y las exporta en un PDF A4 horizontal (4 imágenes por página).
 - **Disktree** (`/disktree/`): configura y genera la estructura de carpetas de un rodaje (proyecto, jornadas, secciones), con Next Shooting Day y templates.
   - En Chrome y Edge crea las carpetas directamente en el destino elegido y detecta las que ya existen.
   - En Safari, Firefox y el móvil descarga la estructura como ZIP.
@@ -14,15 +26,21 @@ Herramientas web de Light Image. Todo se procesa en el navegador: no se sube nad
   - Conserva el EXIF, el XMP y el perfil ICC si se piden; sin metadatos solo mantiene la orientación.
   - En Chrome y Edge guarda `nombre_compressed.ext` en la carpeta elegida sin sobrescribir nada; sin carpeta, o en otros navegadores, descarga un ZIP.
   - HEIC solo se puede abrir en Safari.
+- **Mail** (`/mail/`): prepara el mail de stills de fin de jornada. Sueltas la orden de rodaje en PDF y rellena el asunto `Stills PROYECTO x PRODUCTORA dd/mm/aa` y un mensaje (con varias versiones). "Abrir borrador en Gmail" abre la ventana de redacción de Gmail con el asunto y el mensaje; las imágenes y los destinatarios se añaden allí a mano.
+  - El PDF se lee en el navegador con pdf.js, alojado en `mail/vendor/` (licencia Apache 2.0). El PDF nunca sale de tu equipo; a Gmail solo llegan el asunto y el mensaje, cuando pulsas el botón.
+  - El proyecto sale del nombre del archivo (`SG2 - ORDEN…` → `SG2`), la fecha y la productora del texto. Todo se puede corregir a mano, y la productora se recuerda por proyecto en este navegador.
 
 ## Archivos
 
-- `styles.css`: estilos comunes.
-- `index.html`, `app.js`: Color Palette.
+- `index.html`, `gate.js`: página del código de acceso.
+- `access.js`: comprobación del código, compartida por todas las páginas.
+- `styles.css`, `info-tips.js`: estilos y globos de información comunes.
+- `color-palette/`: Color Palette (`index.html`, `app.js`).
 - `disktree/index.html`, `disktree/disktree.js`, `disktree/disktree.css`: Disktree.
+- `mail/`: Mail (`mail.js` la página, `parse.js` la lectura de la orden, `bodies.js` las versiones del mensaje, `vendor/` pdf.js). Tests: `node --test mail/parse.test.mjs`.
 - `compressor/`: Compressor (`compressor.js` la página, `worker.js` la compresión, `metadata.js` EXIF/XMP/ICC, `vendor/` los codificadores).
 
-La única dependencia cargada desde fuera es [jsPDF 2.5.1](https://github.com/parallax/jsPDF) en Color Palette, desde cdnjs con verificación de integridad (SRI). Los codificadores de Compressor están copiados en el repositorio. Cada página declara una Content Security Policy que solo permite sus propios scripts (y cdnjs en Color Palette), y no hace ninguna petición de red con tus datos.
+La única dependencia cargada desde fuera es [jsPDF 2.5.1](https://github.com/parallax/jsPDF) en Color Palette, desde cdnjs con verificación de integridad (SRI). Los codificadores de Compressor y pdf.js de Mail están copiados en el repositorio. Cada página declara una Content Security Policy que solo permite sus propios scripts (y cdnjs en Color Palette), y no hace ninguna petición de red con tus datos.
 
 ## Probar en local
 

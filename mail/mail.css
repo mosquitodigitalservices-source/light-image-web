@@ -1,0 +1,18 @@
+.mail{max-width:720px}
+.drop{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:0 0 8px;padding:28px;border:1px dashed var(--line-2);border-radius:var(--radius);background:var(--panel-2);color:var(--muted);font-weight:500;overflow-wrap:anywhere}
+.drop:hover{border-color:var(--accent);color:var(--text)}
+.drop svg{width:22px;height:22px;flex:none}
+.drop.loaded{color:var(--text);border-style:solid}
+.mail-error{min-height:1.5em;margin:0 0 16px;font-size:14px;color:var(--danger)}
+.mail label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr 120px;gap:14px;margin-bottom:16px}
+.full{margin-bottom:16px}
+.full:last-child{margin-bottom:0}
+.mono{font-family:var(--mono)}
+.mail .input{color:var(--text)}
+textarea.input{resize:vertical;line-height:1.5;font-family:var(--sans);font-size:16px}
+.body-head{display:flex;align-items:center;justify-content:space-between}
+.body-head .link{font-size:14px;color:var(--accent);padding:0}
+#openGmail{text-decoration:none}
+#openGmail[aria-disabled="true"]{opacity:.4;pointer-events:none}
+@media (max-width:600px){.fields{grid-template-columns:1fr}}

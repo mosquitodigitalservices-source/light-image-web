@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<script src="../access.js" data-guard></script>
+<title>Mail · Light Image</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="mail.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Light Image</div>
+  <nav class="tools" aria-label="Light Image">
+    <a href="../compressor/">Compressor</a>
+    <a href="../disktree/">Disktree</a>
+    <a href="../color-palette/">Color Palette</a>
+    <a href="./" aria-current="page">Mail</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es">ES</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+  <button type="button" class="sign-out" data-sign-out data-i18n-aria="signOut" data-i18n-title="signOut">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+  </button>
+</header>
+
+<main class="mail">
+  <div class="page-title">
+    <h1 class="eyebrow">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      MAIL
+    </h1>
+  </div>
+
+  <button type="button" class="drop" id="drop">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg>
+    <span id="dropText" data-i18n="dropOrder"></span>
+  </button>
+  <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+  <p class="mail-error" id="error" role="alert"></p>
+
+  <section class="box">
+    <div class="fields">
+      <label><span data-i18n="project"></span><input class="input" id="project" autocomplete="off"></label>
+      <label><span data-i18n="producer"></span><input class="input" id="producer" autocomplete="off"></label>
+      <label><span data-i18n="date"></span><input class="input mono" id="date" placeholder="12/10/26" autocomplete="off"></label>
+    </div>
+    <label class="full"><span data-i18n="subject"></span><input class="input" id="subject" autocomplete="off"></label>
+    <label class="full">
+      <span class="body-head"><span data-i18n="body"></span><button type="button" class="link" id="nextBody" data-i18n="nextBody"></button></span>
+      <textarea class="input" id="body" rows="5"></textarea>
+    </label>
+  </section>
+
+  <a class="btn primary" id="openGmail" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    <span data-i18n="openGmail"></span>
+  </a>
+</main>
+
+<div class="drop-overlay" id="dropOverlay" hidden><p data-i18n="dropOverlay"></p></div>
+
+<script type="module" src="mail.js"></script>
+</body>
+</html>
