@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<script src="../access.js" data-guard></script>
 <title>Compressor · Light Image</title>
 <meta name="description" content="Comprime imágenes sin cambiar sus dimensiones ni los archivos originales. Todo se procesa en tu navegador.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,12 +21,15 @@
   <nav class="tools" aria-label="Light Image">
     <a href="./" aria-current="page">Compressor</a>
     <a href="../disktree/">Disktree</a>
-    <a href="../">Color Palette</a>
+    <a href="../color-palette/">Color Palette</a>
   </nav>
   <div class="lang" role="group" aria-label="Idioma / Language">
     <button type="button" data-lang="es">ES</button>
     <button type="button" data-lang="en">EN</button>
   </div>
+  <button type="button" class="sign-out" data-sign-out data-i18n-aria="signOut" data-i18n-title="signOut">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+  </button>
 </header>
 
 <main>

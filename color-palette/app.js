@@ -1,6 +1,7 @@
 const STRINGS = {
   es: {
     lead: 'Importa imágenes y prepara paletas a partir de sus colores predominantes. Todo se procesa en tu navegador.',
+    signOut: 'Salir',
     importTitle: 'Importación',
     browse: 'Examinar imágenes', folder: 'Seleccionar carpeta', clear: 'Limpiar',
     count: n => n === 1 ? '1 imagen' : `${n} imágenes`,
@@ -25,6 +26,7 @@ const STRINGS = {
   },
   en: {
     lead: 'Import images and build palettes from their dominant colors. Everything runs in your browser.',
+    signOut: 'Sign out',
     importTitle: 'Import',
     browse: 'Browse images', folder: 'Choose folder', clear: 'Clear',
     count: n => n === 1 ? '1 image' : `${n} images`,

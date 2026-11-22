@@ -3,6 +3,7 @@ import { crc32 } from './metadata.js';
 const STRINGS = {
   es: {
     lead: 'Prepara entregas optimizadas sin alterar dimensiones ni archivos originales. Todo se procesa en tu navegador.',
+    signOut: 'Salir',
     addImages: 'Añadir imágenes', addFolder: 'Añadir carpeta',
     aboutTool: 'Información sobre Compressor', aboutImport: 'Información sobre cómo añadir imágenes',
     dropHint: 'También puedes soltar imágenes o una carpeta en cualquier parte de la página. JPG, PNG, WebP, HEIC y HEIF.',
@@ -50,6 +51,7 @@ const STRINGS = {
   },
   en: {
     lead: 'Prepare optimized deliveries without changing dimensions or original files. Everything runs in your browser.',
+    signOut: 'Sign out',
     addImages: 'Add images', addFolder: 'Add folder',
     aboutTool: 'About Compressor', aboutImport: 'About adding images',
     dropHint: 'You can also drop images or a folder anywhere on the page. JPG, PNG, WebP, HEIC and HEIF.',
@@ -589,6 +591,7 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   renderAll();
 }
