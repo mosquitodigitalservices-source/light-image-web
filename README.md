@@ -26,6 +26,10 @@ printf 'lightimage:123456' | shasum -a 256
   - Conserva el EXIF, el XMP y el perfil ICC si se piden; sin metadatos solo mantiene la orientación.
   - En Chrome y Edge guarda `nombre_compressed.ext` en la carpeta elegida sin sobrescribir nada; sin carpeta, o en otros navegadores, descarga un ZIP.
   - HEIC solo se puede abrir en Safari.
+- **Framelines** (`/framelines/`): encuadra imágenes (por ejemplo, exportadas de DaVinci Resolve) en formatos de cine profesional, del 1.33 al 2.76.
+  - Eliges la relación de aspecto, el tamaño de salida y el modo: **con bandas** (la imagen entera cabe en el formato y las bandas negras completan el tamaño) o **sin bandas** (la imagen se recorta al formato y ocupa todo el tamaño).
+  - Zoom y arrastre en la vista previa para colocar cada imagen dentro del encuadre. Exporta en JPEG o PNG; si son varias, salen en un ZIP.
+  - Abre lo que lee el navegador (JPEG, PNG, WebP…; en Safari también TIFF y HEIC). DPX y EXR no se pueden abrir aquí.
 - **Mail** (`/mail/`): prepara el mail de stills de fin de jornada. Sueltas la orden de rodaje en PDF y rellena el asunto `Stills PROYECTO x PRODUCTORA dd/mm/aa` y un mensaje (con varias versiones). "Abrir borrador en Gmail" abre la ventana de redacción de Gmail con el asunto y el mensaje; las imágenes y los destinatarios se añaden allí a mano.
   - El PDF se lee en el navegador con pdf.js, alojado en `mail/vendor/` (licencia Apache 2.0). El PDF nunca sale de tu equipo; a Gmail solo llegan el asunto y el mensaje, cuando pulsas el botón.
   - El proyecto sale del nombre del archivo (`SG2 - ORDEN…` → `SG2`), la fecha y la productora del texto. Todo se puede corregir a mano, y la productora se recuerda por proyecto en este navegador.
@@ -39,6 +43,7 @@ printf 'lightimage:123456' | shasum -a 256
 - `disktree/index.html`, `disktree/disktree.js`, `disktree/disktree.css`: Disktree.
 - `mail/`: Mail (`mail.js` la página, `parse.js` la lectura de la orden, `bodies.js` las versiones del mensaje, `vendor/` pdf.js). Tests: `node --test mail/parse.test.mjs`.
 - `compressor/`: Compressor (`compressor.js` la página, `worker.js` la compresión, `metadata.js` EXIF/XMP/ICC, `vendor/` los codificadores).
+- `framelines/`: Framelines (`framelines.js` la página, `layout.js` la geometría del encuadre, `formats.js` formatos y resoluciones, `render.js` dibujo y codificación, `zip.js` el ZIP, `strings.js` los textos). Tests: `node --test framelines/`.
 
 La única dependencia cargada desde fuera es [jsPDF 2.5.1](https://github.com/parallax/jsPDF) en Color Palette, desde cdnjs con verificación de integridad (SRI). Los codificadores de Compressor y pdf.js de Mail están copiados en el repositorio. Cada página declara una Content Security Policy que solo permite sus propios scripts (y cdnjs en Color Palette), y no hace ninguna petición de red con tus datos.
 
