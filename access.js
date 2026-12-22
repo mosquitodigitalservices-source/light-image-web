@@ -3,8 +3,8 @@
 // To change the code, replace HASH with the SHA-256 of "lightimage:" + code.
 (() => {
   const KEY = 'lightimage.access';
-  const HASH = '69153885924d2de595d30787d64682ced758a778afa7aa7f3e8b8d2ba54bab41';
-  const TOOLS = ['compressor/', 'disktree/', 'color-palette/', 'mail/'];
+  const HASH = 'aa0b7659ec501ae360760acbd85284b18621779366f13a8de5c086b81de8ef5e';
+  const TOOLS = ['compressor/', 'disktree/', 'color-palette/', 'mail/', 'framelines/'];
 
   const script = document.currentScript;
   const root = new URL(script.getAttribute('src'), location.href).href.replace(/access\.js$/, '');
