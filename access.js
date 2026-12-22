@@ -4,7 +4,7 @@
 (() => {
   const KEY = 'lightimage.access';
   const HASH = '39343f0cfe8d73c9eb5c581c9465b569277d346a812732012c82d983a3f5d77a';
-  const TOOLS = ['compressor/', 'disktree/', 'color-palette/', 'mail/', 'framelines/'];
+  const TOOLS = ['deliver/', 'disktree/', 'color-palette/', 'mail/'];
 
   const script = document.currentScript;
   const root = new URL(script.getAttribute('src'), location.href).href.replace(/access\.js$/, '');

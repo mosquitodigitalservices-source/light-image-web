@@ -17,6 +17,7 @@ const EXPORT_TYPES = { jpeg: { mime: 'image/jpeg', extension: 'jpg' }, png: { mi
 const IMAGE_NAME = /\.(tiff?|heic|heif|dpx|exr)$/i;
 
 const $ = id => document.getElementById(id);
+const toolPanel = $('panel-framelines');
 const msg = (key, ...args) => ({ key, args });
 let nextId = 1;
 let frame = 0;
@@ -235,9 +236,9 @@ function fillSelects() {
 
 function applyLang() {
   document.documentElement.lang = state.lang;
-  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
-  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
-  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  toolPanel.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  toolPanel.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  toolPanel.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
   fillSelects();
   renderAll();
@@ -306,20 +307,22 @@ preview.addEventListener('pointercancel', endDrag);
 
 let dragDepth = 0;
 const hasFiles = e => [...(e.dataTransfer?.types || [])].includes('Files');
+// Drops belong to whichever tool is on screen; Deliver shows one at a time.
+const isActive = () => !toolPanel.hidden;
 addEventListener('dragenter', e => {
-  if (!hasFiles(e)) return;
+  if (!hasFiles(e) || !isActive()) return;
   e.preventDefault();
   dragDepth++;
   $('dropOverlay').hidden = false;
 });
 addEventListener('dragleave', e => {
-  if (!hasFiles(e)) return;
+  if (!hasFiles(e) || !isActive()) return;
   dragDepth = Math.max(0, dragDepth - 1);
   if (!dragDepth) $('dropOverlay').hidden = true;
 });
-addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
+addEventListener('dragover', e => { if (hasFiles(e) && isActive()) e.preventDefault(); });
 addEventListener('drop', e => {
-  if (!hasFiles(e)) return;
+  if (!hasFiles(e) || !isActive()) return;
   e.preventDefault();
   dragDepth = 0;
   $('dropOverlay').hidden = true;

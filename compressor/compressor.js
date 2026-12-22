@@ -108,6 +108,7 @@ const FORMAT_NAMES = { jpeg: 'JPEG', png: 'PNG', webp: 'WebP', heic: 'HEIC' };
 const fsSupported = typeof window.showDirectoryPicker === 'function';
 
 const $ = id => document.getElementById(id);
+const toolPanel = $('panel-compressor');
 let lang = 'es';
 const t = (key, ...args) => {
   const v = STRINGS[lang][key];
@@ -182,9 +183,9 @@ function renderSettings() {
   $('preservesMetadata').checked = s.preservesMetadata;
   $('preservesColorProfile').checked = s.preservesColorProfile;
   const visual = usesVisualQuality();
-  $('quality').value = Math.min(100, Math.max(60, s.quality));
-  $('quality').disabled = !visual || S.processing;
-  $('quality').closest('.quality').classList.toggle('disabled', !visual);
+  $('cxQuality').value = Math.min(100, Math.max(60, s.quality));
+  $('cxQuality').disabled = !visual || S.processing;
+  $('cxQuality').closest('.quality').classList.toggle('disabled', !visual);
   $('qualityLabel').textContent = visual ? t('qualityLabel', s.quality) : 'Lossless';
   $('outputFormat').value = s.outputFormat;
   $('heicNote').hidden = s.outputFormat !== 'heic';
@@ -573,7 +574,7 @@ function renderActions() {
   $('compressBtn').disabled = !S.items.length || S.processing;
   $('compressLabel').textContent = S.processing ? t('compressing') : t('compress');
   $('zipBtn').hidden = !S.zip || S.processing;
-  $('clearBtn').disabled = !S.items.length || S.processing;
+  $('cxClearBtn').disabled = !S.items.length || S.processing;
   $('addFilesBtn').disabled = S.processing;
   $('addFolderBtn').disabled = S.processing;
 }
@@ -589,17 +590,17 @@ function renderAll() {
 
 function applyLang() {
   document.documentElement.lang = lang;
-  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
-  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
-  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  toolPanel.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  toolPanel.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  toolPanel.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   renderAll();
 }
 
 // ---------- Events ----------
-$('addFilesBtn').addEventListener('click', () => $('fileInput').click());
+$('addFilesBtn').addEventListener('click', () => $('cxFileInput').click());
 $('addFolderBtn').addEventListener('click', () => $('folderInput').click());
-$('fileInput').addEventListener('change', e => { addFiles([...e.target.files]); e.target.value = ''; });
+$('cxFileInput').addEventListener('change', e => { addFiles([...e.target.files]); e.target.value = ''; });
 $('folderInput').addEventListener('change', e => {
   // Only the folder's own files, like the app.
   addFiles([...e.target.files].filter(f => f.webkitRelativePath.split('/').length === 2));
@@ -608,7 +609,7 @@ $('folderInput').addEventListener('change', e => {
 $('bannerClose').addEventListener('click', () => setMessage(null));
 
 $('preset').addEventListener('change', e => { applyPreset(e.target.value); renderSettings(); });
-$('quality').addEventListener('input', e => {
+$('cxQuality').addEventListener('input', e => {
   S.settings.quality = Math.min(100, Math.max(0, +e.target.value));
   S.settings.preset = 'custom';
   renderSettings();
@@ -628,27 +629,29 @@ $('destBtn').addEventListener('click', () => {
 });
 $('compressBtn').addEventListener('click', compressAll);
 $('zipBtn').addEventListener('click', downloadZip);
-$('clearBtn').addEventListener('click', clearList);
+$('cxClearBtn').addEventListener('click', clearList);
 
 let dragDepth = 0;
 const hasFiles = e => [...(e.dataTransfer?.types || [])].includes('Files');
+// Drops belong to whichever tool is on screen; Deliver shows one at a time.
+const isActive = () => !toolPanel.hidden;
 addEventListener('dragenter', e => {
-  if (!hasFiles(e) || S.processing) return;
+  if (!hasFiles(e) || !isActive() || S.processing) return;
   e.preventDefault();
   dragDepth++;
-  $('dropOverlay').hidden = false;
+  $('cxDropOverlay').hidden = false;
 });
 addEventListener('dragleave', e => {
-  if (!hasFiles(e)) return;
+  if (!hasFiles(e) || !isActive()) return;
   dragDepth = Math.max(0, dragDepth - 1);
-  if (!dragDepth) $('dropOverlay').hidden = true;
+  if (!dragDepth) $('cxDropOverlay').hidden = true;
 });
-addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
+addEventListener('dragover', e => { if (hasFiles(e) && isActive()) e.preventDefault(); });
 addEventListener('drop', async e => {
-  if (!hasFiles(e)) return;
+  if (!hasFiles(e) || !isActive()) return;
   e.preventDefault();
   dragDepth = 0;
-  $('dropOverlay').hidden = true;
+  $('cxDropOverlay').hidden = true;
   if (!S.processing) addFiles(await filesFromDrop(e.dataTransfer));
 });
 
