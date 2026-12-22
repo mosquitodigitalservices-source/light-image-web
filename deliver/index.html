@@ -42,155 +42,159 @@
   </div>
 
   <div class="dv-grid">
-    <section class="box">
-      <div class="dv-head">
-        <h2 class="sec"><span class="num">01</span><span data-i18n="importTitle"></span></h2>
-        <span class="mono" id="count"></span>
-      </div>
-      <div class="row">
-        <button type="button" class="btn primary" id="addBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          <span data-i18n="addImages"></span>
-        </button>
-        <button type="button" class="btn" id="addFolderBtn" data-i18n="addFolder"></button>
-        <span class="info">
-          <button type="button" class="info-btn" aria-describedby="dropTip" data-i18n-aria="aboutImport">i</button>
-          <span class="tip" role="tooltip" id="dropTip" data-i18n="dropHint"></span>
-        </span>
-        <button type="button" class="link danger" id="clearBtn" data-i18n="clearList"></button>
-      </div>
-      <input type="file" id="fileInput" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif,.tif,.tiff,.dpx,.exr" hidden>
-      <input type="file" id="folderInput" webkitdirectory multiple hidden>
-
-      <div class="banner" id="banner" role="status" hidden>
-        <span id="bannerText"></span>
-        <button type="button" class="icon-btn" id="bannerClose" data-i18n-aria="close">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
-
-      <ul class="dv-list" id="list"></ul>
-      <p class="empty" id="empty">
-        <span data-i18n="emptyTitle"></span><br>
-        <span class="hint" data-i18n="emptyDetail"></span>
-      </p>
-    </section>
-
-    <section class="box">
-      <h2 class="sec"><span class="num">02</span><span data-i18n="frameTitle"></span></h2>
-      <label class="opt"><span data-i18n="ratio"></span>
-        <select class="input sel" id="format"></select>
-      </label>
-      <label class="opt"><span data-i18n="resolution"></span>
-        <select class="input sel" id="resolution"></select>
-      </label>
-      <div class="custom-size" id="customSize" hidden>
-        <label class="opt"><span data-i18n="width"></span><input class="input mono" id="customWidth" type="number" inputmode="numeric" min="64" max="8192" step="2"></label>
-      </div>
-      <div class="mode-row">
-        <button type="button" class="btn" id="modeToggle"></button>
-        <span class="info">
-          <button type="button" class="info-btn" aria-describedby="modeTip" data-i18n-aria="aboutMode">i</button>
-          <span class="tip" role="tooltip" id="modeTip"></span>
-        </span>
-      </div>
-      <div class="box-divider"></div>
-      <div class="batch">
-        <button type="button" class="btn" id="frameAllBtn" data-i18n="frameAll"></button>
-      </div>
-    </section>
-  </div>
-
-  <div class="dv-grid">
-    <section class="box">
-      <h2 class="sec"><span class="num">03</span><span data-i18n="compTitle"></span></h2>
-      <label class="opt"><span data-i18n="preset"></span>
-        <select class="input sel" id="preset">
-          <option value="lossless">Lossless</option>
-          <option value="highQuality">High Quality</option>
-          <option value="balanced">Balanced</option>
-          <option value="smallFile">Small File</option>
-          <option value="custom">Custom</option>
-        </select>
-      </label>
-      <p class="preset-summary" id="presetSummary"></p>
-      <label class="switch opt"><span data-i18n="keepMeta"></span><input type="checkbox" id="preservesMetadata"></label>
-      <label class="switch opt"><span data-i18n="keepIcc"></span><input type="checkbox" id="preservesColorProfile"></label>
-      <div class="quality" id="compQualityBox">
-        <div class="quality-head"><span id="qualityLabel"></span></div>
-        <div class="quality-row">
-          <span class="mono">60</span>
-          <input class="range" id="compQuality" type="range" min="60" max="100" step="1" data-i18n-aria="qualityAria">
-          <span class="mono">100</span>
+    <div class="dv-col">
+      <section class="box">
+        <div class="dv-head">
+          <h2 class="sec"><span class="num">01</span><span data-i18n="importTitle"></span></h2>
+          <span class="mono" id="count"></span>
         </div>
-      </div>
-      <label class="opt"><span data-i18n="outputFormat"></span>
-        <select class="input sel" id="outputFormat">
-          <option value="keepOriginal" data-i18n="keepFormat"></option>
-          <option value="jpeg">JPEG</option>
-          <option value="png">PNG</option>
-          <option value="webp">WebP</option>
-          <option value="heic">HEIC</option>
-        </select>
-      </label>
-      <p class="note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9v6M17 9v6"/></svg>
-        <span><strong data-i18n="noResize"></strong></span>
-      </p>
-      <p class="warn-note" id="heicNote" data-i18n="heicNote" hidden></p>
-      <div class="batch">
-        <button type="button" class="btn" id="compressAllBtn" data-i18n="compressAll"></button>
-      </div>
-    </section>
+        <div class="row">
+          <button type="button" class="btn primary" id="addBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span data-i18n="addImages"></span>
+          </button>
+          <button type="button" class="btn" id="addFolderBtn" data-i18n="addFolder"></button>
+          <span class="info">
+            <button type="button" class="info-btn" aria-describedby="dropTip" data-i18n-aria="aboutImport">i</button>
+            <span class="tip" role="tooltip" id="dropTip" data-i18n="dropHint"></span>
+          </span>
+          <button type="button" class="link danger" id="clearBtn" data-i18n="clearList"></button>
+        </div>
+        <input type="file" id="fileInput" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif,.tif,.tiff,.dpx,.exr" hidden>
+        <input type="file" id="folderInput" webkitdirectory multiple hidden>
 
-    <section class="box">
-      <h2 class="sec"><span class="num">04</span><span data-i18n="exportTitle"></span></h2>
-      <div class="dest-row">
-        <div class="dest-info" id="destInfo"></div>
-        <button type="button" class="btn" id="destBtn"><span id="destBtnLabel"></span></button>
-      </div>
-      <p class="dest-hint" id="destHint"></p>
-      <label class="opt"><span data-i18n="exportFormat"></span>
-        <select class="input sel" id="exportFormat">
-          <option value="jpeg">JPEG</option>
-          <option value="png">PNG</option>
-        </select>
-      </label>
-      <div class="quality-row" id="exportQualityRow">
-        <span data-i18n="quality"></span>
-        <input class="range" id="exportQuality" type="range" min="60" max="100" step="1" value="92">
-        <span class="mono" id="exportQualityValue"></span>
-      </div>
-      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progressBar"><span id="progressFill"></span></div>
-      <p class="mono" id="progCount"></p>
-      <div class="batch">
-        <button type="button" class="btn primary" id="exportAllBtn" data-i18n="exportAll"></button>
-      </div>
-      <p class="mono export-status" id="exportStatus" role="status"></p>
-    </section>
+        <div class="banner" id="banner" role="status" hidden>
+          <span id="bannerText"></span>
+          <button type="button" class="icon-btn" id="bannerClose" data-i18n-aria="close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+
+        <ul class="dv-list" id="list"></ul>
+        <p class="empty" id="empty">
+          <span data-i18n="emptyTitle"></span><br>
+          <span class="hint" data-i18n="emptyDetail"></span>
+        </p>
+
+        <div class="batch dv-batch">
+          <button type="button" class="btn" id="frameSelectedBtn" data-i18n="frameSelection"></button>
+          <button type="button" class="btn" id="compressSelectedBtn" data-i18n="compressSelection"></button>
+          <button type="button" class="btn" id="frameAllBtn" data-i18n="frameAll"></button>
+          <button type="button" class="btn" id="compressAllBtn" data-i18n="compressAll"></button>
+          <button type="button" class="btn primary" id="frameAndCompressAllBtn" data-i18n="frameAndCompressAll"></button>
+        </div>
+      </section>
+
+      <section class="box dv-preview">
+        <h2 class="sec"><span class="num">05</span><span data-i18n="previewTitle"></span></h2>
+        <div class="preview-stage" id="stage">
+          <canvas id="preview" data-i18n-aria="previewAria"></canvas>
+          <p class="preview-empty" id="previewEmpty" data-i18n="previewEmpty"></p>
+        </div>
+        <div class="ask" id="ask" hidden>
+          <span data-i18n="askCompress"></span>
+          <button type="button" class="btn primary" id="askYes" data-i18n="yes"></button>
+          <button type="button" class="btn" id="askNo" data-i18n="no"></button>
+        </div>
+        <div class="zoom-row">
+          <label class="opt zoom"><span data-i18n="zoom"></span>
+            <input class="range" id="zoom" type="range" min="1" max="4" step="0.01" value="1" data-i18n-aria="zoom">
+          </label>
+          <span class="mono" id="zoomValue"></span>
+          <button type="button" class="link" id="resetView" data-i18n="resetView"></button>
+        </div>
+        <p class="hint" data-i18n="dragHint"></p>
+        <p class="mono preview-info" id="previewInfo"></p>
+      </section>
+    </div>
+
+    <div class="dv-col">
+      <section class="box">
+        <h2 class="sec"><span class="num">02</span><span data-i18n="frameTitle"></span></h2>
+        <label class="opt"><span data-i18n="ratio"></span>
+          <select class="input sel" id="format"></select>
+        </label>
+        <label class="opt"><span data-i18n="resolution"></span>
+          <select class="input sel" id="resolution"></select>
+        </label>
+        <div class="custom-size" id="customSize" hidden>
+          <label class="opt"><span data-i18n="width"></span><input class="input mono" id="customWidth" type="number" inputmode="numeric" min="64" max="8192" step="2"></label>
+        </div>
+        <div class="mode-row">
+          <button type="button" class="btn" id="modeToggle"></button>
+          <span class="info">
+            <button type="button" class="info-btn" aria-describedby="modeTip" data-i18n-aria="aboutMode">i</button>
+            <span class="tip" role="tooltip" id="modeTip"></span>
+          </span>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2 class="sec"><span class="num">03</span><span data-i18n="compTitle"></span></h2>
+        <label class="opt"><span data-i18n="preset"></span>
+          <select class="input sel" id="preset">
+            <option value="lossless">Lossless</option>
+            <option value="highQuality">High Quality</option>
+            <option value="balanced">Balanced</option>
+            <option value="smallFile">Small File</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+        <p class="preset-summary" id="presetSummary"></p>
+        <label class="switch opt"><span data-i18n="keepMeta"></span><input type="checkbox" id="preservesMetadata"></label>
+        <label class="switch opt"><span data-i18n="keepIcc"></span><input type="checkbox" id="preservesColorProfile"></label>
+        <div class="quality" id="compQualityBox">
+          <div class="quality-head"><span id="qualityLabel"></span></div>
+          <div class="quality-row">
+            <span class="mono">60</span>
+            <input class="range" id="compQuality" type="range" min="60" max="100" step="1" data-i18n-aria="qualityAria">
+            <span class="mono">100</span>
+          </div>
+        </div>
+        <label class="opt"><span data-i18n="outputFormat"></span>
+          <select class="input sel" id="outputFormat">
+            <option value="keepOriginal" data-i18n="keepFormat"></option>
+            <option value="jpeg">JPEG</option>
+            <option value="png">PNG</option>
+            <option value="webp">WebP</option>
+            <option value="heic">HEIC</option>
+          </select>
+        </label>
+        <p class="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9v6M17 9v6"/></svg>
+          <span><strong data-i18n="noResize"></strong></span>
+        </p>
+        <p class="warn-note" id="heicNote" data-i18n="heicNote" hidden></p>
+      </section>
+
+      <section class="box">
+        <h2 class="sec"><span class="num">04</span><span data-i18n="exportTitle"></span></h2>
+        <div class="dest-row">
+          <div class="dest-info" id="destInfo"></div>
+          <button type="button" class="btn" id="destBtn"><span id="destBtnLabel"></span></button>
+        </div>
+        <p class="dest-hint" id="destHint"></p>
+        <label class="opt"><span data-i18n="exportFormat"></span>
+          <select class="input sel" id="exportFormat">
+            <option value="jpeg">JPEG</option>
+            <option value="png">PNG</option>
+          </select>
+        </label>
+        <div class="quality-row" id="exportQualityRow">
+          <span data-i18n="quality"></span>
+          <input class="range" id="exportQuality" type="range" min="60" max="100" step="1" value="92">
+          <span class="mono" id="exportQualityValue"></span>
+        </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progressBar"><span id="progressFill"></span></div>
+        <p class="mono" id="progCount"></p>
+        <div class="batch">
+          <button type="button" class="btn" id="exportSelectedBtn" data-i18n="exportSelection"></button>
+          <button type="button" class="btn primary" id="exportAllBtn" data-i18n="exportAll"></button>
+        </div>
+        <p class="mono export-status" id="exportStatus" role="status"></p>
+      </section>
+    </div>
   </div>
-
-  <section class="box dv-preview">
-    <h2 class="sec"><span class="num">05</span><span data-i18n="previewTitle"></span></h2>
-    <div class="preview-stage" id="stage">
-      <canvas id="preview" data-i18n-aria="previewAria"></canvas>
-      <p class="preview-empty" id="previewEmpty" data-i18n="previewEmpty"></p>
-    </div>
-    <div class="ask" id="ask" hidden>
-      <span data-i18n="askCompress"></span>
-      <button type="button" class="btn primary" id="askYes" data-i18n="yes"></button>
-      <button type="button" class="btn" id="askNo" data-i18n="no"></button>
-    </div>
-    <div class="zoom-row">
-      <label class="opt zoom"><span data-i18n="zoom"></span>
-        <input class="range" id="zoom" type="range" min="1" max="4" step="0.01" value="1" data-i18n-aria="zoom">
-      </label>
-      <span class="mono" id="zoomValue"></span>
-      <button type="button" class="link" id="resetView" data-i18n="resetView"></button>
-    </div>
-    <p class="hint" data-i18n="dragHint"></p>
-    <p class="mono preview-info" id="previewInfo"></p>
-  </section>
 
   <div class="drop-overlay" id="dropOverlay" hidden><p data-i18n="dropOverlay"></p></div>
 </main>

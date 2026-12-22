@@ -14,7 +14,8 @@
 .dv select.input option:disabled{color:var(--faint)}
 
 .dv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch;margin-bottom:16px}
-.dv-grid>.box{min-width:0}
+.dv-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.dv-col>.box{min-width:0}
 .dv-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
 .dv-head .sec{margin:0}
 .dv-head .mono{font-size:13px}
@@ -54,7 +55,8 @@
 .dv .dest-hint{margin:10px 2px 14px;font-size:13px;line-height:1.5;color:var(--muted)}
 .dv .dest-hint.warn{padding:10px 12px;border-radius:var(--ctl);background:rgba(255,196,94,.1);color:#f3d08f}
 
-.dv-list{display:flex;flex-direction:column;gap:6px;margin:14px 0 0;padding:0;list-style:none;max-height:460px;overflow:auto}
+/* Two rows are visible at once; the rest scroll inside the list. */
+.dv-list{display:flex;flex-direction:column;gap:6px;margin:14px 0 0;padding:0;list-style:none;max-height:240px;overflow:auto}
 .dv-list:empty{display:none}
 .dv-row{display:flex;flex-direction:column;gap:8px;padding:8px;border:1px solid var(--line);border-radius:8px}
 .dv-row.is-selected{border-color:var(--accent);background:var(--accent-soft)}
@@ -74,7 +76,7 @@
 .dv .pill.failed{color:var(--danger)}
 
 .dv .empty{margin:14px 0 0}
-.dv-preview{margin-bottom:16px}
+.dv-batch{margin-top:16px}
 .dv .preview-stage{display:grid;place-items:center;min-height:320px;padding:16px;background:var(--panel-2);border-radius:var(--radius)}
 .dv .preview-stage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:70vh;border-radius:4px;box-shadow:0 0 0 1px var(--line-2);cursor:grab;touch-action:none;user-select:none}
 .dv .preview-stage canvas:active{cursor:grabbing}

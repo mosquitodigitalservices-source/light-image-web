@@ -218,6 +218,12 @@ function frameAll() {
   state.items.filter(item => item.canFrame).forEach(item => frameItem(item.id));
 }
 
+// Frames every image, then compresses every image that can be compressed (framed or original).
+function frameAndCompressAll() {
+  frameAll();
+  compressItems(state.items.filter(compressible).map(item => item.id));
+}
+
 // The framed image at the current framing, encoded as `mime`.
 function renderFramed(item, mime, quality = 1) {
   return encodeCanvas(drawLayout(document.createElement('canvas'), item.bitmap, layoutFor(item)), mime, quality);
@@ -480,8 +486,13 @@ function renderFolder() {
 
 function renderBatch() {
   const busy = Boolean(state.busy);
+  const selected = selectedItem();
+  $('frameSelectedBtn').disabled = busy || !selected?.canFrame;
+  $('compressSelectedBtn').disabled = busy || !selected || !compressible(selected);
+  $('exportSelectedBtn').disabled = busy || !selected || !exportTarget(selected);
   $('frameAllBtn').disabled = busy || !state.items.some(item => item.canFrame);
   $('compressAllBtn').disabled = busy || !state.items.some(compressible);
+  $('frameAndCompressAllBtn').disabled = busy || !state.items.some(item => item.canFrame || compressible(item));
   $('exportAllBtn').disabled = busy || !state.items.some(exportTarget);
   $('clearBtn').disabled = busy || !state.items.length;
   $('addBtn').disabled = busy;
@@ -648,6 +659,9 @@ $('resolution').addEventListener('change', event => setFrame({ resolutionId: eve
 $('customWidth').addEventListener('change', event => setFrame({ custom: { width: clampSize(event.target.value, state.frame.custom.width) } }));
 $('modeToggle').addEventListener('click', () => setFrame({ mode: state.frame.mode === MODE_BARS ? MODE_CROP : MODE_BARS }));
 $('frameAllBtn').addEventListener('click', frameAll);
+$('frameSelectedBtn').addEventListener('click', () => { if (state.selectedId) frameItem(state.selectedId); });
+$('compressSelectedBtn').addEventListener('click', () => { if (state.selectedId) compressItems([state.selectedId]); });
+$('frameAndCompressAllBtn').addEventListener('click', frameAndCompressAll);
 
 $('preset').addEventListener('change', event => setSettings(applyPreset(state.settings, event.target.value)));
 $('compQuality').addEventListener('input', event => setSettings(withQuality(state.settings, Number(event.target.value))));
@@ -668,6 +682,7 @@ $('destBtn').addEventListener('click', () => {
 });
 $('exportFormat').addEventListener('change', event => update({ exportFormat: event.target.value }));
 $('exportQuality').addEventListener('input', event => update({ exportQuality: Number(event.target.value) }));
+$('exportSelectedBtn').addEventListener('click', () => { if (state.selectedId) exportItem(state.selectedId); });
 $('exportAllBtn').addEventListener('click', exportAll);
 
 $('askYes').addEventListener('click', () => { if (state.selectedId) answerYes(state.selectedId); });
