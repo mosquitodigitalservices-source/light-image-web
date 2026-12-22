@@ -21,12 +21,14 @@ printf 'lightimage:123456' | shasum -a 256
   - En Chrome y Edge crea las carpetas directamente en el destino elegido y detecta las que ya existen.
   - En Safari, Firefox y el móvil descarga la estructura como ZIP.
   - Los templates se guardan en el navegador y se pueden exportar e importar en el mismo formato `templates.json` que la app de Mac.
-- **Deliver** (`/deliver/`): una sola página con dos herramientas, Framelines y Compressor, en el mismo formato de columnas y boxes.
-  - **Framelines**: encuadra imágenes (por ejemplo, exportadas de DaVinci Resolve) en formatos de cine profesional, del 1.33 al 2.76. El lienzo de salida es siempre 16:9; con bandas, las bandas van arriba y abajo para formatos más anchos.
+- **Deliver** (`/deliver/`): una sola página para encuadrar y comprimir. Cargas las imágenes una vez y cada una tiene sus botones: **Encuadrar**, **Comprimir** y **Exportar**.
+  - Al encuadrar una imagen aparece «¿Quieres comprimir?». **Sí** comprime el encuadre; **No** lo deja listo para exportar tal cual. También puedes comprimir una imagen sin encuadrarla.
+  - Exportar guarda cada resultado por separado; **Exportar todas** los descarga en un ZIP (o los guarda en la carpeta elegida, en Chrome y Edge).
+  - **Encuadre**: encuadra imágenes (por ejemplo, exportadas de DaVinci Resolve) en formatos de cine profesional, del 1.33 al 2.76. El lienzo de salida es siempre 16:9; con bandas, las bandas van arriba y abajo para formatos más anchos.
   - Eliges la relación de aspecto, la resolución de salida y el modo: **con bandas** (la imagen entera cabe en el formato y el lienzo 16:9 se completa con bandas negras) o **sin bandas** (la salida es solo el área del formato, sin bandas).
   - Zoom y arrastre en la vista previa para colocar cada imagen dentro del encuadre. Exporta en JPEG o PNG; si son varias, salen en un ZIP.
   - Abre lo que lee el navegador (JPEG, PNG, WebP…; en Safari también TIFF y HEIC). DPX y EXR no se pueden abrir aquí.
-  - **Compressor**: comprime imágenes JPEG, PNG, WebP y HEIC sin cambiar sus dimensiones, con los mismos presets que la app (Lossless, High Quality, Balanced, Small File, Custom).
+  - **Compresión**: comprime imágenes JPEG, PNG, WebP y HEIC sin cambiar sus dimensiones, con los mismos presets que la app (Lossless, High Quality, Balanced, Small File, Custom). Una imagen encuadrada se comprime desde su encuadre.
   - Usa MozJPEG, libwebp y OxiPNG en WebAssembly, alojados en `compressor/vendor/` (ver su README y licencias).
   - Conserva el EXIF, el XMP y el perfil ICC si se piden; sin metadatos solo mantiene la orientación.
   - En Chrome y Edge guarda `nombre_compressed.ext` en la carpeta elegida sin sobrescribir nada; sin carpeta, o en otros navegadores, descarga un ZIP.
@@ -44,7 +46,9 @@ printf 'lightimage:123456' | shasum -a 256
 - `color-palette/`: Color Palette (`index.html`, `app.js`).
 - `disktree/index.html`, `disktree/disktree.js`, `disktree/disktree.css`: Disktree.
 - `mail/`: Mail (`mail.js` la página, `parse.js` la lectura de la orden, `bodies.js` las versiones del mensaje, `vendor/` pdf.js). Tests: `node --test mail/parse.test.mjs`.
-- `deliver/`: Deliver (`index.html` la página y las pestañas, `deliver.js` el cambio entre herramientas, `deliver.css`). Las herramientas viven en sus carpetas: `compressor/` (`compressor.js`, `worker.js`, `metadata.js`, `vendor/` los codificadores) y `framelines/` (`framelines.js`, `layout.js` la geometría del encuadre, `formats.js` formatos y resoluciones, `render.js` dibujo y codificación, `zip.js`, `strings.js`). `compressor/index.html` y `framelines/index.html` solo redirigen a Deliver.
+- `deliver/`: Deliver. `index.html` la página, `deliver.js` el controlador, `deliver.css` los estilos, `workflow.js` el estado de cada imagen (encuadrada, pregunta, comprimida), `compression.js` los presets, formatos y nombres de salida, `destination.js` la carpeta de destino, `strings.js` los textos. Tests: `node --test deliver/`.
+- `framelines/`: geometría y dibujo del encuadre: `layout.js` (geometría), `formats.js` (formatos y resoluciones), `render.js` (dibujo y codificación), `zip.js`. Tests: `node --test framelines/`.
+- `compressor/`: `worker.js` (la compresión), `metadata.js`, `vendor/` (los codificadores). `compressor/index.html` y `framelines/index.html` solo redirigen a Deliver.
 
 La única dependencia cargada desde fuera es [jsPDF 2.5.1](https://github.com/parallax/jsPDF) en Color Palette, desde cdnjs con verificación de integridad (SRI). Los codificadores de Compressor y pdf.js de Mail están copiados en el repositorio. Cada página declara una Content Security Policy que solo permite sus propios scripts (y cdnjs en Color Palette), y no hace ninguna petición de red con tus datos.
 
